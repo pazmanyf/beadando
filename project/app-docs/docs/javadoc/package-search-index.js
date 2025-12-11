@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"com.ferencepazmany.makettshop"},{"l":"com.ferencepazmany.makettshop.controller"},{"l":"com.ferencepazmany.makettshop.model"},{"l":"com.ferencepazmany.makettshop.repository"},{"l":"com.ferencepazmany.makettshop.service"},{"l":"com.ferencepazmany.makettshop.util"}];updateSearchResults();

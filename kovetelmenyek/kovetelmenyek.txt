@@ -1,0 +1,9 @@
+Makett webáruház:
+
+Funkcionális követelmények:
+ - felhasználóként szeretném látni az elérhető termékek listáját (keresés/szűrés funkció)
+ - adminként szeretnék termékeket hozzáadni
+ 
+Nem funkcionális követelmények:
+ - keresésre/szűrésre adjon választ 3 mp-en belül
+ - legyen könnyen használható a kezelői felület

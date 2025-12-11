@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit ? 'Termék szerkesztése' : 'Új termék'}">Termék</title>
+    <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura.css" type="text/css">
+</head>
+<body>
+
+<header>
+    <h1 th:text="${isEdit ? 'Termék szerkesztése' : 'Új termék hozzáadása'}">Termék</h1>
+    <p><a th:href="@{/(admin=true)}">Vissza a termékekhez</a></p>
+</header>
+
+<main>
+    <form method="post" th:action="@{/product/save}" th:object="${product}">
+        <input type="hidden" th:field="*{id}" th:if="${isEdit}">
+        <input type="hidden" name="admin" value="true">
+
+        <fieldset>
+            <legend>Alapadatok</legend>
+
+            <label for="name">
+                Név
+                <input type="text" id="name" th:field="*{name}" required placeholder="pl. F-16 Fighting Falcon">
+            </label>
+
+            <label for="type">
+                Típus
+                <select id="type" th:field="*{type}" required>
+                    <option th:each="t : ${types}"
+                            th:value="${t}"
+                            th:text="${typeNames.get(t)}">
+                    </option>
+                </select>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Részletek</legend>
+
+            <label for="scale">
+                Méretarány 1:
+                <input type="number" id="scale" th:field="*{scale}" required min="1" placeholder="72">
+            </label>
+
+            <label for="price">
+                Ár (Ft)
+                <input type="number" id="price" th:field="*{price}" required min="0" step="100" placeholder="15000">
+            </label>
+        </fieldset>
+
+        <button type="submit">Mentés</button>
+        <a th:href="@{/(admin=true)}">Mégse</a>
+    </form>
+</main>
+
+</body>
+</html>

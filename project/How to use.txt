@@ -1,0 +1,7 @@
+How-to-use:
+
+Parancssorból futtatni az alkalmazást:
+java -jar makettshop-0.0.1-SNAPSHOT.jar
+
+Aztán a böngészőben megnyítni:
+http://localhost:8080/

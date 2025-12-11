@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makettshop</title>
+    <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura.css" type="text/css">
+</head>
+<body>
+
+<header>
+    <h1>Makettshop</h1>
+</header>
+
+<main>
+    <details th:open="${isAdmin}">
+        <summary>Admin mód</summary>
+        <form method="get" action="/">
+            <input type="hidden" name="search" th:value="${searchFilter}">
+            <input type="hidden" name="type" th:value="${typeFilter}">
+            <input type="hidden" name="scale" th:value="${scaleFilter}">
+            <input type="hidden" name="minPrice" th:value="${minPriceFilter}">
+            <input type="hidden" name="maxPrice" th:value="${maxPriceFilter}">
+            <input type="hidden" name="sort" th:value="${sortFilter}">
+            <label>
+                <input type="checkbox" name="admin" value="true" th:checked="${isAdmin}" onchange="this.form.submit()">
+                Admin mód bekapcsolása
+            </label>
+        </form>
+        <p th:if="${isAdmin}">
+            <a th:href="@{/product/new(admin=${isAdmin})}">Új termék hozzáadása</a>
+        </p>
+    </details>
+
+    <hr>
+
+    <details open>
+        <summary>Szűrők</summary>
+        <form method="get" action="/">
+            <input type="hidden" name="admin" th:value="${isAdmin}">
+
+            <fieldset>
+                <legend>Név és típus</legend>
+                <label>
+                    Név
+                    <input type="text" name="search" th:value="${searchFilter}" placeholder="Termék neve...">
+                </label>
+                <label>
+                    Típus
+                    <select name="type">
+                        <option value="">Minden típus</option>
+                        <option th:each="t : ${types}"
+                                th:value="${t}"
+                                th:text="${typeNames.get(t)}"
+                                th:selected="${typeFilter != null && typeFilter == t}">
+                        </option>
+                    </select>
+                </label>
+                <label>
+                    Méretarány
+                    <select name="scale">
+                        <option value="">Összes méretarány</option>
+                        <option th:each="s : ${scales}"
+                                th:value="${s}"
+                                th:text="'1:' + ${s}"
+                                th:selected="${scaleFilter != null && scaleFilter == s}">
+                        </option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Ár és rendezés</legend>
+                <label>
+                    Minimum ár (Ft)
+                    <input type="number" name="minPrice" th:value="${minPriceFilter}" placeholder="Min">
+                </label>
+                <label>
+                    Maximum ár (Ft)
+                    <input type="number" name="maxPrice" th:value="${maxPriceFilter}" placeholder="Max">
+                </label>
+                <label>
+                    Rendezés
+                    <select name="sort">
+                        <option value="">Alapértelmezett</option>
+                        <option value="price_asc" th:selected="${sortFilter == 'price_asc'}">Ár: növekvő</option>
+                        <option value="price_desc" th:selected="${sortFilter == 'price_desc'}">Ár: csökkenő</option>
+                        <option value="scale_asc" th:selected="${sortFilter == 'scale_asc'}">Méretarány: növekvő</option>
+                        <option value="scale_desc" th:selected="${sortFilter == 'scale_desc'}">Méretarány: csökkenő</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <button type="submit">Szűrés alkalmazása</button>
+            <a th:href="@{/(admin=${isAdmin})}">Szűrők törlése</a>
+        </form>
+    </details>
+
+    <hr>
+
+    <p><strong th:text="${products.size()} + ' termék'">0 termék</strong></p>
+
+    <table th:if="${not #lists.isEmpty(products)}">
+        <thead>
+        <tr>
+            <th>Típus</th>
+            <th>Név</th>
+            <th>Méretarány</th>
+            <th>Ár</th>
+            <th>Műveletek</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${typeNames[product.type]}">Típus</td>
+            <td><strong th:text="${product.name}">Termék neve</strong></td>
+            <td th:text="'1:' + ${product.scale}">1:72</td>
+            <td th:text="${product.price} + ' Ft'">0 Ft</td>
+            <td>
+                <span th:if="${isAdmin}">
+                        <a th:href="@{/product/edit/{id}(id=${product.id}, admin=${isAdmin})}">Szerkesztés</a>
+                        <form method="post" th:action="@{/product/delete/{id}(id=${product.id})}" style="display:inline;">
+                            <input type="hidden" name="admin" th:value="${isAdmin}">
+                            <button type="submit">Törlés</button>
+                        </form>
+                    </span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <blockquote th:if="${#lists.isEmpty(products)}">
+        <p>Nincs találat a megadott szűrőkkel.</p>
+    </blockquote>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+com.ferencepazmany.makettshop
+com.ferencepazmany.makettshop.controller
+com.ferencepazmany.makettshop.model
+com.ferencepazmany.makettshop.repository
+com.ferencepazmany.makettshop.service
+com.ferencepazmany.makettshop.util
